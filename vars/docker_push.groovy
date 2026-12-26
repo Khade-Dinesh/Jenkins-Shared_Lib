@@ -1,4 +1,4 @@
-def call(String credId, String imageName, String imageTag){
+def call(String credId, String goldencat-bank, String latest){
     withCredentials([usernamePassword(
         credentialsId:credId,
         usernameVariable:"dockerHubUser",
