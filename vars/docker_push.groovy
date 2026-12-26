@@ -1,15 +1,11 @@
-def call(String credentialId, String usernameVariable, String passwordVariable) {
-    withCredentials([
-        usernamePassword(
-            credentialsId: credentialId,
-            usernameVariable: usernameVariable,
-            passwordVariable: passwordVariable
-        )
-    ]) {
-        sh """
-            echo "\$${passwordVariable}" | docker login -u "\$${usernameVariable}" --password-stdin
-            docker tag node-app:latest "\$${usernameVariable}/node-app:latest"
-            docker push "\$${usernameVariable}/node-app:latest"
-        """
+def call(String credId, String imageName, String imageTag){
+    withCredentials([usernamePassword(
+        credentialsId:credId,
+        usernameVariable:"dockerHubUser",
+        passwordVariable:"dockerHubPass"
+    )]){
+        sh 'echo $dockerHubPass | docker login -u $dockerHubUser --password-stdin'
+        sh "docker image tag ${imageName}:${imageTag} ${env.dockerHubUser}/${imageName}:${imageTag}"
+        sh "docker push ${env.dockerHubUser}/${imageName}:${imageTag}"
     }
 }
