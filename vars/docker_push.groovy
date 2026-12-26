@@ -8,7 +8,7 @@ def call(String credentialId, String usernameVariable, String passwordVariable){
     ]){
     
   sh """ 
-    echo "\$${passwordVariable} | docker login -u ${usernameVariable} --password-stdin"
+    echo "\$${passwordVariable} | docker login -u ${usernameVariable}" --password-stdin
     "docker image tag node-app:latest ${usernameVariable}/node-app:latest"
     "docker push ${usernameVariable}/node-app:latest"
   """
